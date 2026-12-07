@@ -67,6 +67,30 @@ for (const [caminho, titulo] of PAGINAS) {
     await page.goto(caminho);
     await expect(page.getByRole("heading", { level: 1, name: titulo })).toBeAttached();
     await semViolacoes(page);
+    /* Margem dos cards (#39): a 12 px das 2 bordas, alinhados ao título e à busca; antes, a 4 px. Só nos cards, não em todo elemento.
+       Exige pelo menos 1 card (R19 do QA no #42: se o seletor não achar nada, o laço passava vazio) e mede cada aba do Cardápio */
+    const largura = page.viewportSize()!.width;
+    const medirCards = async (onde: string) => {
+      const cards = await page.locator("main li.bg-white").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right]; }));
+      if (caminho !== "nossoespaco/") expect(cards.length, `nenhum card achado pelo seletor em ${onde}`).toBeGreaterThan(0);
+      for (const [esq, dir] of cards) {
+        expect(esq, `margem esquerda do card em ${onde}`).toBeGreaterThanOrEqual(11.5);
+        expect(largura - dir, `margem direita do card em ${onde}`).toBeGreaterThanOrEqual(11.5);
+      }
+    };
+    await medirCards(`/${caminho}`);
+    if (caminho === "cardapio/") {
+      for (const aba of await page.getByRole("tab").all()) {
+        await aba.click();
+        await medirCards(`a aba ${(await aba.textContent())?.trim()}`);
+      }
+    }
+    /* A foto do topo da página inicial fica a 12 px, alinhada aos cards (R19 do UX/UI no #42, nota 1) */
+    if (caminho === "") {
+      const foto = (await page.getByRole("img", { name: "Sushibar" }).boundingBox())!;
+      expect(foto.x, "margem esquerda da faixa do topo").toBeGreaterThanOrEqual(11.5);
+      expect(largura - (foto.x + foto.width), "margem direita da faixa do topo").toBeGreaterThanOrEqual(11.5);
+    }
   });
 }
 
@@ -195,3 +219,45 @@ test("no celular (375 px na mesa, 320 no celular-320), o menu principal é alcan
   await semCorteLateral(page);
 });
 /* Fim de fluxo.e2e.ts */
+
+/* Tailwind 4 (#27): as utilidades ficam em @layer, e o CSS próprio fora de camada ganharia delas. Este teste pega isso:
+   a cor dos atalhos (text-tahiti-100) e do link da 404 (text-[#9a3412]), o fundo branco da busca e o contorno dela no foco */
+test("as utilidades ganham do CSS próprio: cor dos links, fundo e contorno da busca", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator('a.shadow-lg[href*="cardapio"]')).toHaveCSS("color", "rgb(0, 0, 0)");
+  await page.goto("./nada-aqui");
+  await expect(page.getByRole("main").getByRole("link").first()).toHaveCSS("color", "rgb(154, 52, 18)");
+  await page.goto("./cardapio");
+  const busca = page.getByLabel("Buscar no cardápio");
+  await expect(busca).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await busca.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(busca).toHaveCSS("outline", "2px solid rgb(154, 52, 18)");
+});
+
+/* Tailwind 4 (#27, R19 do QA no #47): os valores do v3 que o v4 mudaria em silêncio. A mãozinha nas abas, a altura de linha 1.5
+   do text-sm (o v4 traz 1.43) */
+test("o que o v4 mudaria fica como no v3: mãozinha nas abas e altura de linha", async ({ page }) => {
+  await page.goto("./");
+  const menu = page.getByRole("navigation").first().locator("ul");
+  await expect(menu).toHaveCSS("font-size", "12.8px");
+  await expect(menu).toHaveCSS("line-height", "19.2px");
+  await page.goto("./cardapio");
+  await expect(page.getByRole("tab").first()).toHaveCSS("cursor", "pointer");
+});
+
+/* Contraste do placeholder da busca (#48, W-1.4.3): #595959 sobre o branco dá 7:1, o mesmo do exemplo da busca do huntweb-swapi.
+   A opacidade 1 vem do preflight do v4 e impede o Firefox de clarear a cor; o fundo branco é conferido no teste da busca acima.
+   Roda também com o sistema em modo escuro: uma regra dark: no placeholder passaria só no claro (R19 do QA no #49) */
+for (const tema of ["light", "dark"] as const) {
+  test(`o placeholder da busca tem contraste de 7:1 (sistema ${tema === "light" ? "claro" : "escuro"})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: tema });
+    await page.goto("./cardapio");
+    const estilo = await page.getByLabel("Buscar no cardápio").evaluate((e) => {
+      const p = getComputedStyle(e, "::placeholder");
+      return { cor: p.color, opacidade: p.opacity };
+    });
+    expect(estilo).toEqual({ cor: "rgb(89, 89, 89)", opacidade: "1" });
+  });
+}

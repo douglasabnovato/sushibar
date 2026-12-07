@@ -54,9 +54,11 @@ Site no ar: `douglasabnovato.github.io/sushibar/` responde 200 em 18/11/2026. A 
 
 ## Stack
 
-Next.js 16 (Pages Router, exportação estática) · React 19 · Tailwind CSS 3 · Supabase (opcional)
+Next.js 16 (Pages Router, exportação estática) · React 19 · Tailwind CSS 4 (tema em `styles/globals.css`) · Supabase (opcional)
 
 ## Como executar
+
+Use o npm 10.9 ou mais novo dentro do 10, que vem com o Node 22.10 ou mais novo, como na CI. Um Node 22 mais antigo traz o npm 10.8, e o Node 24 traz o npm 11. Com outro npm, o `npm install` para com `EBADENGINE`: o `.npmrc` liga o `engine-strict`, para o lock ser sempre gerado pelo mesmo npm ([#44](https://github.com/douglasabnovato/sushibar/issues/44); prazo da trava na [#46](https://github.com/douglasabnovato/sushibar/issues/46)).
 
 ```bash
 npm install
@@ -64,7 +66,7 @@ npm run dev     # http://localhost:3000
 npm test        # 15 testes (Vitest)
 npm run build   # gera out/ (site estático publicado em /sushibar)
 npx playwright install chromium   # uma vez, antes do teste no navegador
-npm run test:e2e                  # 12 testes no navegador (Playwright + axe), servindo out/ em http://localhost:4317/sushibar/
+npm run test:e2e                  # 14 testes no navegador (Playwright + axe), na mesa e a 320 px, servindo out/ em http://localhost:4317/sushibar/
 ```
 
 ## De onde vem o cardápio
