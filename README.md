@@ -1,12 +1,16 @@
-> **Projeto de estudo (N1).** Estado conferido em 18/11/2026: 10 de 10 critérios aplicáveis atendidos, com teste no navegador e axe no CI; MVP finalizado. Os alertas do Dependabot estão ligados, com 0 abertos em 18/11/2026. O site está no ar em https://douglasabnovato.github.io/sushibar/ (HTTP 200 em 18/11/2026). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
+> **Projeto de estudo (N1).** Estado conferido em 12/12/2026: 10 de 10 critérios aplicáveis atendidos, com teste no navegador e axe no CI; MVP finalizado. Os alertas do Dependabot estão ligados, com 0 abertos em 12/12/2026. O site está no ar em https://douglasabnovato.github.io/sushibar/ (HTTP 200 em 12/12/2026). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
 
 <h4 align="center">
 	🍣 Sushibar 🚀
 </h4>
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#cardapio" src="./.github/tela-1.jpg" >
+  <img alt="Página inicial a 1280 px: menu Início, Cardápio, Bebidas e Nosso espaço no topo e a foto de destaque de um niguiri de salmão preso entre hashis" src="./.github/tela-inicio-1280.jpg" width="480">
+  <img alt="Cardápio a 375 px com a busca: o campo Buscar no cardápio com salmão, a frase 4 itens encontrados e os cards do Niguiri de salmão, Uramaki Filadélfia e Temaki de salmão com preço" src="./.github/tela-cardapio-busca-375.jpg" width="200">
+  <img alt="Página 404 em português a 1280 px: menu no topo, título Página não encontrada, a frase do erro 404 e os links Ver o cardápio e Voltar ao início" src="./.github/tela-404-1280.jpg" width="480">
 </p>
+
+<p align="center"><em>Capturas do site publicado em 12/12/2026.</em></p>
 
 Site mobile-first de um restaurante japonês: destaques, cardápio por categoria com busca, bebidas e a página "Nosso espaço" com reserva pelo WhatsApp. Layout no [Figma](https://www.figma.com/file/UiLvyL3UxGZt15t0IDcP80/Sushibar?node-id=0%3A1&t=zffdeG1GjpNHWrwe-0).
 
@@ -21,30 +25,31 @@ Site mobile-first de um restaurante japonês: destaques, cardápio por categoria
 
 ## Publicação
 
-- No ar: https://douglasabnovato.github.io/sushibar/ responde 200 em 18/11/2026 (`curl -s -o /dev/null -w "%{http_code}"`). Publicado pelo job `deploy` do run [43928206341](https://github.com/douglasabnovato/sushibar/actions/runs/43928206341), na `main`, em 16/11/2026.
-- Hospedagem: GitHub Pages (gratuito), com a fonte "GitHub Actions" (`gh api repos/douglasabnovato/sushibar/pages` → `build_type: workflow`, 18/11/2026). Publica a cada push na `main`, com a variável `PAGES_VIA_ACTIONS=true`.
+- No ar: https://douglasabnovato.github.io/sushibar/ responde 200 em 12/12/2026 (`curl -s -o /dev/null -w "%{http_code}"`); `cardapio/`, `bebidas/` e `nossoespaco/` também 200, e um endereço que não existe dá 404 com a página em português. Última publicação pelo job `deploy` do run [47833392146](https://github.com/douglasabnovato/sushibar/actions/runs/47833392146), na `main`, em 07/12/2026; a primeira foi o run [43928206341](https://github.com/douglasabnovato/sushibar/actions/runs/43928206341), em 16/11/2026.
+- Hospedagem: GitHub Pages (gratuito), com a fonte "GitHub Actions" (`gh api repos/douglasabnovato/sushibar/pages` → `build_type: workflow`, 12/12/2026). Publica a cada push na `main`, com a variável `PAGES_VIA_ACTIONS=true`.
 - Passo a passo: [docs/DEPLOY.md](docs/DEPLOY.md)
 
-## Estado e próximos passos (ciclo de 18/11/2026)
+## Estado e próximos passos (19/11/2026 e 07/12/2026 na `main`, conferido em 12/12/2026)
 
-Site no ar: `douglasabnovato.github.io/sushibar/` responde 200 em 18/11/2026. A página 404 em português e os novos testes de teclado só chegam ao site depois do merge da sprint na `main`, que é do responsável.
+Site no ar: `douglasabnovato.github.io/sushibar/` responde 200 em 12/12/2026. A sprint de 19/11/2026 entrou na `main` pelo PR [#34](https://github.com/douglasabnovato/sushibar/pull/34) (`9d611c0`, run [44526345337](https://github.com/douglasabnovato/sushibar/actions/runs/44526345337) verde, com `deploy`), e a de 03/12/2026 pelo PR [#50](https://github.com/douglasabnovato/sushibar/pull/50) em 07/12/2026 (`9389d6e`, run [47833392146](https://github.com/douglasabnovato/sushibar/actions/runs/47833392146): `raiz` com 15 do Vitest, `e2e` com 32 do Playwright e `deploy`, todos verdes).
 
 **O que foi feito**
-- Página 404 em português, com o menu e links para o cardápio e o início ([#26](https://github.com/douglasabnovato/sushibar/issues/26)); testes de teclado na página inicial, no Nosso espaço e no celular ([#28](https://github.com/douglasabnovato/sushibar/issues/28)). Na sprint, esperando a `main`.
+- Sprint de 03/12/2026 (PR #50): TypeScript 7.0 (#43) e Tailwind 4.3 sem mudar as telas (#47), que fecharam a #27; o lock sempre gerado pelo npm 10 da CI (#45); placeholder da busca com contraste de 7:1 (#49); cards do cardápio a 12 px da borda (#42).
+- Sprint de 19/11/2026 (PR #34): página 404 em português, com o menu e links para o cardápio e o início ([#26](https://github.com/douglasabnovato/sushibar/issues/26)); testes de teclado na página inicial, no Nosso espaço e no celular ([#28](https://github.com/douglasabnovato/sushibar/issues/28)). As duas issues fecharam.
 - Teste no navegador (Playwright) do fluxo principal, com axe nas 5 páginas e teste de teclado, no job `e2e` do CI; link "Pular para o conteúdo" e foco visível; testes de falha do Supabase; 12 arquivos sem uso removidos; dependências de produção em patch e minor; publicação travada por variável até o Pages ser ligado ([#23](https://github.com/douglasabnovato/sushibar/pull/23)).
 - `main` protegida pelo ruleset `principal-protegida` e workflow único com publicação no Pages só na `main` ([#20](https://github.com/douglasabnovato/sushibar/pull/20)).
 - Busca no cardápio, setas nas abas e contraste corrigido no modo escuro do sistema ([#16](https://github.com/douglasabnovato/sushibar/pull/16)).
 - Código antigo sem uso removido, incluindo `helpers/translator.ts` ([#7](https://github.com/douglasabnovato/sushibar/pull/7), [#16](https://github.com/douglasabnovato/sushibar/pull/16)).
 - MVP de estudo registrado ([#8](https://github.com/douglasabnovato/sushibar/pull/8)).
 
-**O que queremos fazer**
-- [#10](https://github.com/douglasabnovato/sushibar/issues/10) Pages: ligado e publicado em 16/11/2026; fechar a issue é do responsável.
+**O que queremos fazer** (só issues abertas em 12/12/2026)
+- [#36](https://github.com/douglasabnovato/sushibar/issues/36) Este README com as telas atuais e o estado da `main`.
+- [#46](https://github.com/douglasabnovato/sushibar/issues/46) Rever a trava do npm 10 antes do fim do Node 22 (30/04/2027).
+- [#44](https://github.com/douglasabnovato/sushibar/issues/44) Fixar a versão do npm que gera o lock: a trava está na `main` (PR #45).
+- [#10](https://github.com/douglasabnovato/sushibar/issues/10) Pages: ligado e publicado desde 16/11/2026; fechar a issue é do responsável.
 - [#24](https://github.com/douglasabnovato/sushibar/issues/24) Exigir o job `e2e` no ruleset da `main` (responsável).
-- [#25](https://github.com/douglasabnovato/sushibar/issues/25) Alertas do Dependabot: ligados em 16/11/2026, com 0 abertos; a evidência está na issue, e fechá-la é do responsável.
+- [#25](https://github.com/douglasabnovato/sushibar/issues/25) Alertas do Dependabot: ligados desde 16/11/2026, com 0 abertos em 12/12/2026; fechá-la é do responsável.
 - [#15](https://github.com/douglasabnovato/sushibar/issues/15) Decidir se cardápio e WhatsApp continuam ilustrativos (responsável).
-- [#26](https://github.com/douglasabnovato/sushibar/issues/26) Página 404 em português com o menu: feita, esperando a `main`.
-- [#28](https://github.com/douglasabnovato/sushibar/issues/28) Teclado na página inicial e no Nosso espaço: feito, esperando a `main`.
-- [#27](https://github.com/douglasabnovato/sushibar/issues/27) Tailwind e TypeScript na versão maior.
 
 **Onde está a documentação**
 - Estado e critérios: [docs/MVP.md](docs/MVP.md).
