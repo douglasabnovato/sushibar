@@ -1,4 +1,4 @@
-> **Projeto de estudo (N1).** Estado conferido em 12/12/2026: 10 de 10 critérios aplicáveis atendidos, com teste no navegador e axe no CI; MVP finalizado. Os alertas do Dependabot estão ligados, com 0 abertos em 12/12/2026. O site está no ar em https://douglasabnovato.github.io/sushibar/ (HTTP 200 em 12/12/2026). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
+> **Projeto de estudo (N1).** Estado conferido em 21/12/2026: 9 de 10 critérios aplicáveis atendidos, com teste no navegador e axe no CI; MVP não finalizado. Em 21/12/2026, o critério 9 voltou a Parcial: 1 alerta aberto do Dependabot sem decisão (1 de desenvolvimento; 1 crítico). O site está no ar em https://douglasabnovato.github.io/sushibar/ (HTTP 200 em 12/12/2026). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
 
 <h4 align="center">
 	🍣 Sushibar 🚀
