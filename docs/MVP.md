@@ -6,7 +6,7 @@
 
 **Resumo:** 9 de 10 aplicáveis atendidos
 
-**Finalizado:** não, desde 21/12/2026: o critério 9 voltou a Parcial, com 1 alerta aberto do Dependabot sem decisão (1 de desenvolvimento; 1 crítico). A decisão (atualizar as dependências ou registrar numa ADR) é do responsável. Antes: sim. Os 10 critérios aplicáveis atendem com comando, data e resultado. O que segue com o responsável tem issue com `depende-do-responsavel`: fechar a issue do Pages, já ligado e publicado (#10), decidir se cardápio e WhatsApp seguem ilustrativos (#15), exigir o job `e2e` no ruleset (#24) e fechar a issue dos alertas do Dependabot, já ligados (#25).
+**Finalizado:** não, desde 21/12/2026: a correção do alerta do Dependabot (`vite` 8.3.7, crítico, de desenvolvimento) está pronta desde 25/12/2026 e falta chegar à `main`. Antes: sim. Os 10 critérios aplicáveis atendem com comando, data e resultado. O que segue com o responsável tem issue com `depende-do-responsavel`: fechar a issue do Pages, já ligado e publicado (#10), decidir se cardápio e WhatsApp seguem ilustrativos (#15), exigir o job `e2e` no ruleset (#24) e fechar a issue dos alertas do Dependabot, já ligados (#25).
 
 ## 1. Critérios: 9 de 10 aplicáveis atendidos
 

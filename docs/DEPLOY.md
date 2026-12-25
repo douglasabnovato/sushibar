@@ -41,7 +41,7 @@ Verificação feita antes da entrega (registro antigo, sem data; a verificação
 ### Pontos de atenção (segurança e conteúdo)
 
 - `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` são públicas por natureza (vão para o navegador); por isso ficam em **Variables**, não em Secrets. A proteção real é o RLS: nas tabelas `categories` e `products`, ative o RLS e crie só a política de **leitura** (`select`) para `anon`. Nunca use a chave `service_role` no front.
-- Itens e preços de `data/menu.ts` são ilustrativos e o WhatsApp de `lib/site.ts` é de exemplo; com `isDemo: true` o rodapé avisa que é demonstração. Troque para `false` só com dados reais (decisão sua).
+- Itens e preços de `data/menu.ts` são ilustrativos e o WhatsApp de `lib/site.ts` é de exemplo; com `isDemo: true` o topo e o rodapé avisam que é demonstração, e o link do WhatsApp sai sem número. Troque para `false` só com dados reais (decisão sua).
 - O site não coleta dados: a reserva é por link do WhatsApp.
 
 ## 3. Solução (passo a passo)
@@ -52,7 +52,7 @@ Verificação feita antes da entrega (registro antigo, sem data; a verificação
 
 1. `git clone -c core.longpaths=true https://github.com/douglasabnovato/sushibar` e `cd sushibar`
 2. `npm ci` (Next 16 exige Node 20.9+; o CI usa o Node 22)
-3. `npm test` (esperado: 15 testes passando)
+3. `npm test` (esperado: 17 testes passando)
 4. `npm run build` (esperado: pasta `out/` com `index.html`, `cardapio/`, `bebidas/`, `produtos/`, `nossoespaco/` e `404.html`)
 5. `npx playwright install chromium` e `npm run test:e2e` (esperado: 9 testes passando; o teste serve `out/` em `http://localhost:4317/sushibar/`, como o Pages)
 
