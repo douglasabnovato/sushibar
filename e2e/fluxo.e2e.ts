@@ -387,3 +387,17 @@ test("com letra larga, as páginas e a busca sem resultado não rolam para o lad
   /* O campo rola por dentro, como todo campo de texto: aqui vale só a página */
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
+
+/* A página é montada na publicação, com o ano daquele dia. Depois da virada, o rodapé troca o ano sem erro do React ("Text content does not match") */
+test("depois da virada do ano, o rodapé mostra o ano novo e o console fica limpo", async ({ page }) => {
+  const erros: string[] = [];
+  page.on("pageerror", (e) => erros.push(e.message));
+  page.on("console", (m) => { if (m.type() === "error") erros.push(m.text()); });
+  const anoNovo = new Date().getFullYear() + 1;
+  await page.clock.setFixedTime(new Date(anoNovo, 0, 1, 12));
+  for (const [caminho] of PAGINAS) {
+    await page.goto(caminho, { waitUntil: "networkidle" });
+    await expect(page.locator(".rodape"), caminho || "início").toContainText(`© ${anoNovo} Sushibar.`);
+  }
+  expect(erros).toEqual([]);
+});
