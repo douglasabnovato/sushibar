@@ -1,15 +1,11 @@
-/* Imagem do prato; sem foto, mostra a inicial em um bloco colorido (antes quebrava com imagem ausente) */
+/* O que vai em cima do prato: o desenho do item; sem desenho, a foto do Supabase; sem foto, a inicial do nome */
 import Image from "next/image";
 import type { MenuItem } from "../data/menu";
+import Desenhos from "./Desenhos";
 
-export default function ProductImage({ item, sizes }: { item: MenuItem; sizes: string }) {
-  if (!item.image) {
-    return (
-      <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center rounded-xl bg-tahiti-48 text-3xl font-bold text-tahiti-56">
-        {item.title.charAt(0)}
-      </div>
-    );
-  }
-  return <Image src={item.image} alt="" fill sizes={sizes} className="rounded-xl object-cover" />;
+export default function ProductImage({ item }: { item: MenuItem }) {
+  if (item.drawing) return <Desenhos nome={item.drawing} />;
+  if (item.image) return <Image src={item.image} alt="" width={186} height={122} className="prato-foto" />;
+  return <span aria-hidden="true" className="prato-inicial">{item.title.charAt(0)}</span>;
 }
 /* Fim de ProductImage.tsx */

@@ -3,32 +3,14 @@
 @theme {
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-primary: #22c55e;
 
-  /* Os cinzas que o site usa, com os valores do v3. O v4 troca a paleta padrão por oklch, com tons um pouco diferentes, e o contraste medido no axe seria outro (#27) */
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-700: #374151;
-
-  --color-tahiti-42: #bfbfbf;
-  --color-tahiti-44: #dadada;
-  --color-tahiti-46: #efefef;
-  --color-tahiti-48: #e9e9e9;
-  --color-tahiti-52: #e5e5e5;
-  --color-tahiti-54: #ed6f32;
-  --color-tahiti-56: #4d4d4d;
-  --color-tahiti-58: rgba(77, 77, 77, 0.5);
-  --color-tahiti-60: #f58853;
-  --color-tahiti-100: #000000;
-  --color-tahiti-200: #a5f3fc;
-  --color-tahiti-300: #67e8f9;
-  --color-tahiti-400: #22d3ee;
-  --color-tahiti-500: #06b6d4;
-  --color-tahiti-600: #0891b2;
-  --color-tahiti-700: #0e7490;
-  --color-tahiti-800: #155e75;
-  --color-tahiti-900: #164e63;
+  /* Esteira: verde-escuro para texto e fundo forte; as 3 cores das bordas dos pratos marcam a faixa de preço e levam texto branco com pelo menos 5:1 */
+  --color-tinta: #14261f;
+  --color-apoio: #3b4d46;
+  --color-fundo: #f1f5f4;
+  --color-faixa-1: #2c7a58;
+  --color-faixa-2: #bf450d;
+  --color-faixa-3: #2d3b72;
 
   /* No v3, o fontSize em texto puro não definia a altura de linha, e o texto herdava o 1.5 do html. O v4 traz uma altura própria para sm, base e xl (no sm, 1.43); o 1.5 mantém as telas como eram (#27) */
   --text-sm: 0.8rem;
@@ -59,11 +41,11 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: #c3cfcc;
   }
 }
 
-/* Os estilos próprios ficam na camada base, como no v3, que os punha antes das utilidades. No v4 as utilidades estão em @layer, e o CSS fora de camada ganharia delas: o a { color: inherit } apagaria o text-tahiti-100 e o text-[#9a3412] dos links, e o :focus-visible apagaria o contorno da busca (#27) */
+/* Os estilos próprios ficam na camada base, como no v3, que os punha antes das utilidades. No v4 as utilidades estão em @layer, e o CSS fora de camada ganharia delas: o a { color: inherit } apagaria a cor dos botões (#27) */
 @layer base {
   /* O v4 trocou a mãozinha dos botões pelo cursor padrão; esta é a regra do guia de migração, para as abas seguirem como no v3 (R19 do QA no #47) */
   button:not(:disabled),
@@ -93,12 +75,13 @@
     color-scheme: light;
   }
   body {
-    color: #111827;
-    background: #e5e7eb;
+    color: var(--color-tinta);
+    background: var(--color-fundo);
+    line-height: 1.5;
   }
 
 
-  /* Foco visível em tudo que recebe teclado; o azul #1d4ed8 dá cerca de 3,1:1 sobre o preto do menu (no limite: não clarear o menu nem escurecer o azul) e 4,6:1 sobre o cinza-claro do conteúdo */
+  /* Foco visível em tudo que recebe teclado; o azul #1d4ed8 dá 6,7:1 sobre o branco do topo e 6,1:1 sobre o fundo claro do conteúdo. O contorno fica 2 px fora do elemento, sempre sobre um desses fundos */
   :focus-visible {
     outline: 3px solid #1d4ed8;
     outline-offset: 2px;
@@ -121,5 +104,160 @@
   }
   .pular-conteudo:focus {
     top: 0.5rem;
+  }
+}
+
+/* Peças da tela. Ficam em components: ganham do base e perdem das utilidades */
+@layer components {
+  .lim { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+  h1, h2, h3 { text-wrap: balance; }
+  h2 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+
+  /* Topo */
+  .topo { background: #fff; }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .marca { font-size: 1.4375rem; font-weight: 800; }
+  .barra ul { display: flex; gap: 4px; }
+  .barra li a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px 12px; white-space: nowrap; }
+  .barra li a:hover { box-shadow: inset 0 -3px #7f908b; }
+  .barra li a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--color-faixa-2); }
+  .aviso { padding: 7px 16px; background: var(--color-tinta); color: #fff; font-size: .875rem; text-align: center; }
+  .rodape { padding: 20px 16px; background: var(--color-tinta); color: #fff; font-size: .875rem; text-align: center; }
+  #__next { display: flex; flex-direction: column; min-height: 100vh; }
+  main { flex: 1; }
+
+  .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border: 2px solid var(--color-tinta); border-radius: 6px; background: var(--color-tinta); color: #fff; font-weight: 700; }
+  .botao:hover { background: #24443a; }
+  .botao-claro { background: #fff; color: var(--color-tinta); }
+  .botao-claro:hover { background: #dfe7e4; }
+
+  /* Aberturas */
+  .abertura { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 30px 26px; }
+  .abertura h1 { font-size: 2.875rem; font-weight: 800; line-height: 1.05; letter-spacing: -.025em; }
+  .abertura p { margin-top: 8px; font-size: 1.125rem; }
+  .titulo { padding-block: 26px 10px; font-size: 2.125rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+
+  /* Faixas de preço: a cor sai daqui, o texto sai de lib/faixa.ts */
+  .faixa-1 { --cor: var(--color-faixa-1); }
+  .faixa-2 { --cor: var(--color-faixa-2); }
+  .faixa-3 { --cor: var(--color-faixa-3); }
+
+  /* Esteira */
+  .esteira { --altura: 196px; position: relative; padding-bottom: 30px; }
+  .pratos { position: relative; display: grid; grid-template-columns: repeat(var(--colunas), minmax(0, 251px)); justify-content: center; gap: 24px 22px; }
+  .prato { position: relative; display: flex; align-items: flex-end; justify-content: center; height: var(--altura); margin-inline: -11px; background: linear-gradient(#0000 47.5%, #7f908b 0 51%, #c3cfcc 0 91%, #7f908b 0 94.5%, #0000 0); }
+  .prato::before { content: ""; position: absolute; bottom: 6px; width: 214px; max-width: calc(100% - 22px); height: 84px; border: 9px solid var(--cor, #7f908b); border-radius: 50%; background: #fff; box-shadow: 0 7px 0 color-mix(in srgb, var(--cor, #7f908b) 65%, #000); }
+  .prato-desenho, .prato-foto, .prato-inicial { position: relative; width: 186px; max-width: 78%; height: 122px; margin-bottom: 30px; }
+  .prato-foto { width: 112px; height: 76px; margin-bottom: 26px; border-radius: 50%; object-fit: cover; }
+  .prato-inicial { display: grid; place-items: center; height: 60px; font-size: 2rem; font-weight: 800; }
+  .item-texto { padding: 16px 6px 0; text-align: center; }
+  .item h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+  .item p { margin-top: 4px; color: var(--color-apoio); font-size: .9375rem; }
+  .item .preco { display: inline-block; margin-top: 10px; padding: 3px 14px; border-radius: 99px; background: var(--cor); color: #fff; font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .item .faixa { font-size: .875rem; }
+  .vazio { padding-block: 40px; }
+
+  /* Uma linha só, na mesa: a esteira vai de ponta a ponta, com as emendas das placas */
+  @media (min-width: 901px) {
+    .esteira-unica::before { content: ""; position: absolute; inset: 93px 0 auto; height: 92px; border-block: 7px solid #7f908b; background: repeating-linear-gradient(90deg, #c3cfcc 0 118px, #aebcb8 118px 120px); }
+    .esteira-unica .prato { background: none; }
+  }
+
+  .legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; padding-block: 16px; border-top: 1px solid #c3cfcc; font-size: .9375rem; }
+  .legenda ul { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .legenda li { display: flex; align-items: center; gap: 8px; }
+  .legenda span { width: 26px; height: 14px; border: 4px solid var(--cor); border-radius: 50%; background: #fff; }
+
+  /* Veja mais */
+  .veja-mais { padding-block: 28px 34px; background: #fff; }
+  .atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+  .atalho { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 8px; background: var(--color-fundo); }
+  .atalho:hover { background: #dfe7e4; }
+  .atalho-icone { display: grid; place-items: center; flex: none; width: 48px; }
+  .atalho strong { font-size: 1.125rem; }
+  .atalho-texto { display: block; color: var(--color-apoio); font-size: .9375rem; }
+
+  /* Cardápio */
+  .busca { padding-block: 4px 14px; }
+  .busca label { display: block; margin-bottom: 4px; font-weight: 600; }
+  .busca input { width: 100%; max-width: 560px; min-height: 48px; padding: 8px 14px; border: 2px solid #6b7d77; border-radius: 8px; background: #fff; font-size: 1rem; }
+  .busca input::placeholder { color: #595959; }
+  .abas { display: flex; flex-wrap: wrap; gap: 4px; }
+  .aba { min-height: 44px; padding: 8px 14px; color: var(--color-apoio); font-size: 1.0625rem; }
+  .aba:hover { box-shadow: inset 0 -3px #7f908b; }
+  .aba[aria-selected="true"] { color: var(--color-tinta); font-weight: 700; box-shadow: inset 0 -3px var(--color-faixa-2); }
+  /* O painel vai de ponta a ponta: o contorno do foco fica por dentro, para não sair da tela, e por cima, para a esteira não cobrir */
+  [role="tabpanel"] { position: relative; }
+  [role="tabpanel"]:focus-visible { outline-offset: -3px; }
+  [role="tabpanel"]:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 1; border: 3px solid #1d4ed8; pointer-events: none; }
+  .categoria { padding-top: 14px; }
+
+  /* 404 */
+  .prato-vazio { padding-block: 0 28px; }
+  .prato-vazio .prato { margin: 0; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 40px; }
+
+  /* Nosso espaço: as fotos são pequenas e aparecem no tamanho real, sem esticar */
+  .lounge { display: grid; grid-template-columns: 1fr 346px; align-items: center; gap: 24px 56px; padding-block: 34px; }
+  .lounge h1 { margin-bottom: 10px; font-size: 2.125rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  .lounge p { max-width: 60ch; font-size: 1.125rem; }
+  .lounge img { width: 100%; height: auto; border-radius: 10px 10px 0 0; }
+  .lounge figcaption { padding: 12px 16px 14px; border-radius: 0 0 10px 10px; background: var(--color-tinta); color: #fff; }
+  .lounge figcaption strong { display: block; }
+  .lounge figcaption span { font-size: .9375rem; }
+  .eventos { background: #fff; }
+  .eventos > .lim { display: grid; grid-template-columns: 1fr 346px; align-items: center; gap: 24px 56px; padding-block: 34px; }
+  .eventos-texto > * + * { margin-top: 8px; }
+  .eventos-texto > h2 + p ~ h2 { margin-top: 22px; }
+  .eventos-texto p { max-width: 60ch; }
+  .eventos-texto .convite { margin-top: 18px; font-weight: 700; }
+  .eventos-texto .botao { margin-top: 14px; }
+  /* As duas fotos são cortadas na origem (hashis em cima, pedra à direita): o corte encosta na borda do quadro */
+  .eventos-fotos { display: flex; align-items: center; justify-content: space-between; padding-left: 16px; border-radius: 10px; background: var(--color-fundo); }
+  .eventos-fotos img { flex: none; margin-block: 14px; }
+  .eventos-fotos img:first-child { flex: 0 1 auto; align-self: flex-start; min-width: 0; height: auto; margin-top: 0; }
+
+  @media (max-width: 900px) {
+    .pratos { grid-template-columns: repeat(var(--colunas-celular), minmax(0, 1fr)); }
+    .prato::before { max-width: calc(100% - 26px); }
+    /* O prato que sobra sozinho fica no meio, com a esteira na linha inteira */
+    .item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .atalhos { grid-template-columns: 1fr; gap: 10px; }
+    .lounge, .eventos > .lim { grid-template-columns: minmax(0, 1fr); }
+    .lounge figure, .eventos-fotos { width: 100%; max-width: 346px; }
+  }
+  @media (max-width: 640px) {
+    .lim { padding-inline: 16px; }
+    .barra { display: block; padding-block: 8px 0; }
+    .barra ul { justify-content: space-between; gap: 0; }
+    .barra li a { padding-inline: 2px; font-size: .9375rem; }
+    .abertura { display: block; padding-block: 16px; }
+    .abertura h1 { font-size: 2.25rem; }
+    .abertura p { margin-block: 4px 12px; font-size: 1rem; }
+    .titulo { padding-top: 18px; font-size: 1.75rem; }
+    .abas { gap: 0; }
+    .aba { padding-inline: 10px; font-size: 1rem; }
+    .esteira { --altura: 128px; padding-bottom: 24px; }
+    .pratos { gap: 20px 12px; }
+    .prato { margin-inline: -6px; }
+    .prato::before { bottom: 4px; width: 148px; max-width: calc(100% - 12px); height: 60px; border-width: 7px; }
+    .prato-desenho { width: 128px; height: 84px; margin-bottom: 20px; }
+    .prato-foto { width: 84px; height: 48px; margin-bottom: 16px; }
+    .prato-inicial { height: 40px; margin-bottom: 14px; font-size: 1.5rem; }
+    .item-texto { padding: 10px 0 0; }
+    .item h3 { font-size: 1rem; }
+    .item p { font-size: .875rem; }
+    .legenda { display: block; }
+    .legenda ul { flex-direction: column; margin-top: 8px; }
+  }
+
+  /* Os pratos chegam pela esteira uma vez e param. Quem pede menos movimento vê tudo parado */
+  @media (prefers-reduced-motion: no-preference) {
+    .item .prato > * { animation: chegar .5s cubic-bezier(.2, .7, .3, 1) both; }
+    .item:nth-child(even) .prato > * { animation-delay: .08s; }
+    @keyframes chegar { from { transform: translateX(-14px); } }
+    .botao, .atalho { transition: background-color .15s; }
   }
 }

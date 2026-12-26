@@ -1,14 +1,13 @@
-/* Cabeçalho com a arte do Sushibar, link de pular para o conteúdo e navegação principal (antes importava "next/Image", que quebra no Linux) */
+/* Cabeçalho com a marca, link de pular para o conteúdo e navegação principal (antes importava "next/Image", que quebra no Linux) */
 import Head from "next/head";
-import Image from "next/image";
 import Link from "next/link";
-import headerImg from "../components/assets/header-img.jpg";
-import headerText from "../components/assets/header-text-img.jpg";
+import { useRouter } from "next/router";
 import { site } from "../lib/site";
 
 const LINKS = [["/", "Início"], ["/cardapio", "Cardápio"], ["/bebidas", "Bebidas"], ["/nossoespaco", "Nosso espaço"]] as const;
 
-export default function Header({ title, hero = false }: { title: string; hero?: boolean }) {
+export default function Header({ title }: { title: string }) {
+  const { pathname } = useRouter();
   return (
     <>
       <Head>
@@ -25,20 +24,18 @@ export default function Header({ title, hero = false }: { title: string; hero?: 
         <meta property="og:image:alt" content="Sushibar: cardápio japonês com busca, bebidas e espaço. Site de demonstração" />
         <meta name="twitter:card" content="summary_large_image" />
       </Head>
-      <header>
+      <header className="topo">
         <a href="#conteudo" className="pular-conteudo">Pular para o conteúdo</a>
-        <nav aria-label="Principal" className="bg-tahiti-100 text-white">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 px-3 py-2 text-sm">
-            {LINKS.map(([href, label]) => <li key={href}><Link href={href} className="inline-block px-1 py-2 min-w-[44px] text-center underline-offset-4 hover:underline">{label}</Link></li>)}
-          </ul>
-        </nav>
-        {site.isDemo && <p className="bg-white text-black text-sm text-center px-3 py-2">Site de demonstração: o restaurante, os preços e as reservas são de exemplo.</p>}
-        {hero && (
-          <div className="relative px-3 py-2">
-            <Image src={headerImg} alt="" priority sizes="100vw" className="w-full h-auto rounded-3xl" />
-            <Image src={headerText} alt="Sushibar" sizes="100vw" className="w-full h-auto" />
-          </div>
-        )}
+        <div className="lim barra">
+          {/* Atalho do mouse para o início; no teclado e no leitor de tela, o link "Início" do menu faz isso */}
+          <Link href="/" className="marca" tabIndex={-1} aria-hidden="true">{site.name}</Link>
+          <nav aria-label="Principal">
+            <ul>
+              {LINKS.map(([href, label]) => <li key={href}><Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link></li>)}
+            </ul>
+          </nav>
+        </div>
+        {site.isDemo && <p className="aviso">Site de demonstração: o restaurante, os preços e as reservas são de exemplo.</p>}
       </header>
     </>
   );

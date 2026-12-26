@@ -4,11 +4,12 @@ import IconBebida from "./Icons/IconBebida";
 
 export default function ProductBebidas() {
   return (
-    <Link href="/bebidas" className="mx-1 my-3 py-4 px-5 bg-white border-2 border-gray-300 rounded-xl shadow-lg text-tahiti-100 block">
-      <span aria-hidden="true">
-        <IconBebida />
+    <Link href="/bebidas" className="atalho">
+      <span aria-hidden="true" className="atalho-icone"><IconBebida /></span>
+      <span>
+        <strong>Bebidas</strong>
+        <span className="atalho-texto">Chá verde, refrigerante e saquê</span>
       </span>
-      <span className="mt-3 text-sm block">Bebidas</span>
     </Link>
   );
 }

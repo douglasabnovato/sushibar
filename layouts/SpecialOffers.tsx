@@ -1,12 +1,14 @@
 /* Seção de destaques da página inicial */
-import ProductBox from "../components/ProductBox";
+import PriceLegend from "../components/PriceLegend";
+import ProductItem from "../components/ProductItem";
 import type { MenuItem } from "../data/menu";
 
 export default function SpecialOffers({ products }: { products: MenuItem[] }) {
   return (
-    <section className="bg-gray-200" aria-labelledby="destaques">
-      <h2 id="destaques" className="text-center text-[#9a3412] font-semibold mb-2">Destaques da casa</h2>
-      <ProductBox products={products} />
+    <section aria-labelledby="destaques">
+      <h2 id="destaques" className="lim">Destaques da casa</h2>
+      <ProductItem products={products} />
+      <PriceLegend />
     </section>
   );
 }

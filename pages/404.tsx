@@ -6,12 +6,14 @@ export default function NaoEncontrada() {
   return (
     <>
       <Header title="Página não encontrada" />
-      <main id="conteudo" tabIndex={-1} className="min-h-screen bg-gray-200 px-5 pt-6 pb-6">
-        <h1 className="text-2xl font-bold">Página não encontrada</h1>
-        <p className="mt-2">O endereço não existe ou mudou. Erro 404.</p>
-        <ul className="mt-4 space-y-2">
-          <li><Link href="/cardapio" className="inline-block py-2 text-[#9a3412] font-semibold underline underline-offset-4">Ver o cardápio</Link></li>
-          <li><Link href="/" className="inline-block py-2 text-[#9a3412] font-semibold underline underline-offset-4">Voltar ao início</Link></li>
+      <main id="conteudo" tabIndex={-1} className="perdida">
+        <h1 className="lim titulo">Página não encontrada</h1>
+        <p className="lim">O endereço não existe ou mudou. Erro 404.</p>
+        {/* Um prato vazio passa na esteira */}
+        <div className="esteira esteira-unica prato-vazio" aria-hidden="true"><div className="prato" /></div>
+        <ul className="lim acoes">
+          <li><Link href="/cardapio" className="botao">Ver o cardápio</Link></li>
+          <li><Link href="/" className="botao botao-claro">Voltar ao início</Link></li>
         </ul>
       </main>
     </>

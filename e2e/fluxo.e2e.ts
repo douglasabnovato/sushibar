@@ -67,11 +67,11 @@ for (const [caminho, titulo] of PAGINAS) {
     await page.goto(caminho);
     await expect(page.getByRole("heading", { level: 1, name: titulo })).toBeAttached();
     await semViolacoes(page);
-    /* Margem dos cards (#39): a 12 px das 2 bordas, alinhados ao título e à busca; antes, a 4 px. Só nos cards, não em todo elemento.
+    /* Margem dos pratos (#39): a pelo menos 12 px das 2 bordas; antes, a 4 px. Só nos pratos, não em todo elemento (a esteira vai de ponta a ponta de propósito).
        Exige pelo menos 1 card (R19 do QA no #42: se o seletor não achar nada, o laço passava vazio) e mede cada aba do Cardápio */
     const largura = page.viewportSize()!.width;
     const medirCards = async (onde: string) => {
-      const cards = await page.locator("main li.bg-white").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right]; }));
+      const cards = await page.locator("main li.item").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right]; }));
       if (caminho !== "nossoespaco/") expect(cards.length, `nenhum card achado pelo seletor em ${onde}`).toBeGreaterThan(0);
       for (const [esq, dir] of cards) {
         expect(esq, `margem esquerda do card em ${onde}`).toBeGreaterThanOrEqual(11.5);
@@ -85,11 +85,12 @@ for (const [caminho, titulo] of PAGINAS) {
         await medirCards(`a aba ${(await aba.textContent())?.trim()}`);
       }
     }
-    /* A foto do topo da página inicial fica a 12 px, alinhada aos cards (R19 do UX/UI no #42, nota 1) */
+    /* A abertura da página inicial também fica a 12 px ou mais (R19 do UX/UI no #42, nota 1) */
     if (caminho === "") {
-      const foto = (await page.getByRole("img", { name: "Sushibar" }).boundingBox())!;
-      expect(foto.x, "margem esquerda da faixa do topo").toBeGreaterThanOrEqual(11.5);
-      expect(largura - (foto.x + foto.width), "margem direita da faixa do topo").toBeGreaterThanOrEqual(11.5);
+      const titulo = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+      const botao = (await page.getByRole("main").getByRole("link", { name: "Ver cardápio" }).boundingBox())!;
+      expect(titulo.x, "margem esquerda da abertura").toBeGreaterThanOrEqual(11.5);
+      expect(largura - (botao.x + botao.width), "margem direita da abertura").toBeGreaterThanOrEqual(11.5);
     }
   });
 }
@@ -110,6 +111,7 @@ test("acha o preço de um prato pelo menu, pela busca e pelas abas", async ({ pa
   await busca.fill("pizza");
   await expect(resultado).toContainText("Nenhum");
   await expect(page.getByRole("tablist")).toHaveCount(0);
+  await expect(page.getByText("A cor do prato mostra o preço:")).toHaveCount(0);
 
   await busca.fill("");
   const abas = page.getByRole("tab");
@@ -149,7 +151,7 @@ test("com o sistema em modo escuro, o cardápio segue claro e sem violações", 
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("cardapio/");
   const cores = await page.locator("body").evaluate((el) => { const c = getComputedStyle(el); return [c.color, c.backgroundColor]; });
-  expect(cores).toEqual(["rgb(17, 24, 39)", "rgb(229, 231, 235)"]);
+  expect(cores).toEqual(["rgb(20, 38, 31)", "rgb(241, 245, 244)"]);
   await semViolacoes(page);
 });
 
@@ -178,12 +180,17 @@ test("todas as páginas avisam que o site é demonstração, e o cartão do link
 const corDoContorno = (page: Page) => page.locator(":focus").evaluate((el) => getComputedStyle(el).outlineColor);
 const AZUL_FOCO = "rgb(29, 78, 216)";
 
-test("na página inicial, o Tab passa pelos 3 atalhos de Veja mais com foco visível", async ({ page }) => {
+test("na página inicial, o Tab passa por Ver cardápio e pelos 3 atalhos de Veja mais com foco visível", async ({ page }) => {
   await page.goto("");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Ver cardápio" })).toBeFocused();
+  expect(await contorno(page)).toEqual({ estilo: "solid", largura: 3 });
+  expect(await corDoContorno(page)).toBe(AZUL_FOCO);
 
   const vejaMais = page.getByRole("region", { name: "Veja mais" });
   for (const nome of ["Cardápio", "Bebidas", "Nosso espaço"]) {
@@ -233,28 +240,27 @@ test("no celular (375 px na mesa, 320 no celular-320), o menu principal é alcan
 /* Fim de fluxo.e2e.ts */
 
 /* Tailwind 4 (#27): as utilidades ficam em @layer, e o CSS próprio fora de camada ganharia delas. Este teste pega isso:
-   a cor dos atalhos (text-tahiti-100) e do link da 404 (text-[#9a3412]), o fundo branco da busca e o contorno dela no foco */
-test("as utilidades ganham do CSS próprio: cor dos links, fundo e contorno da busca", async ({ page }) => {
+   a cor do texto dos botões (as peças ficam em components, que ganha do a { color: inherit } do base), o fundo branco da busca e o contorno dela no foco */
+test("as peças ganham do CSS de base: cor dos botões, fundo e contorno da busca", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator('a.shadow-lg[href*="cardapio"]')).toHaveCSS("color", "rgb(0, 0, 0)");
+  await expect(page.getByRole("main").getByRole("link", { name: "Ver cardápio" })).toHaveCSS("color", "rgb(255, 255, 255)");
   await page.goto("./nada-aqui");
-  await expect(page.getByRole("main").getByRole("link").first()).toHaveCSS("color", "rgb(154, 52, 18)");
+  await expect(page.getByRole("main").getByRole("link").first()).toHaveCSS("color", "rgb(255, 255, 255)");
   await page.goto("./cardapio");
   const busca = page.getByLabel("Buscar no cardápio");
   await expect(busca).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await busca.focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
-  await expect(busca).toHaveCSS("outline", "2px solid rgb(154, 52, 18)");
+  await expect(busca).toHaveCSS("outline", "3px solid rgb(29, 78, 216)");
 });
 
-/* Tailwind 4 (#27, R19 do QA no #47): os valores do v3 que o v4 mudaria em silêncio. A mãozinha nas abas, a altura de linha 1.5
-   do text-sm (o v4 traz 1.43) */
+/* Tailwind 4 (#27, R19 do QA no #47): os valores do v3 que o v4 mudaria em silêncio. A mãozinha nas abas e a altura de linha 1.5 */
 test("o que o v4 mudaria fica como no v3: mãozinha nas abas e altura de linha", async ({ page }) => {
   await page.goto("./");
   const menu = page.getByRole("navigation").first().locator("ul");
-  await expect(menu).toHaveCSS("font-size", "12.8px");
-  await expect(menu).toHaveCSS("line-height", "19.2px");
+  await expect(menu).toHaveCSS("font-size", "16px");
+  await expect(menu).toHaveCSS("line-height", "24px");
   await page.goto("./cardapio");
   await expect(page.getByRole("tab").first()).toHaveCSS("cursor", "pointer");
 });
@@ -273,3 +279,57 @@ for (const tema of ["light", "dark"] as const) {
     expect(estilo).toEqual({ cor: "rgb(89, 89, 89)", opacidade: "1" });
   });
 }
+
+/* A cor do prato nunca é a única pista do preço (WCAG 1.4.1): todo prato traz o preço e a faixa por escrito, e a faixa bate com a cor e com a legenda */
+test("todo prato diz a faixa de preço em texto, igual à da legenda", async ({ page }) => {
+  await page.goto("produtos/");
+  const legenda = page.getByRole("list", { name: "A cor do prato mostra o preço:" }).getByRole("listitem");
+  await expect(legenda).toHaveText(["até R$ 20", "de R$ 20 a R$ 40", "acima de R$ 40"]);
+  const rotulos = await legenda.allTextContents();
+  const pratos = await page.locator("main li.item").evaluateAll((els) => els.map((e) => ({
+    preco: Number(e.querySelector(".preco")!.textContent!.replace(/[^\d,]/g, "").replace(",", ".")),
+    faixa: e.querySelector(".faixa")!.textContent,
+    classe: e.className,
+    cor: getComputedStyle(e.querySelector(".prato")!, "::before").borderTopColor,
+  })));
+  expect(pratos).toHaveLength(11);
+  const cores = ["rgb(44, 122, 88)", "rgb(191, 69, 13)", "rgb(45, 59, 114)"];
+  for (const p of pratos) {
+    const i = p.preco <= 20 ? 0 : p.preco <= 40 ? 1 : 2;
+    expect(p.faixa).toBe(rotulos[i]);
+    expect(p.cor).toBe(cores[i]);
+  }
+});
+
+/* Alvos de toque de 44 px (WCAG 2.5.5) em tudo o que se clica, nas 5 páginas e na 404 */
+test("menu, abas, busca, botões e atalhos têm pelo menos 44 px", async ({ page }) => {
+  for (const caminho of [...PAGINAS.map(([c]) => c), "nao-existe/"]) {
+    await page.goto(caminho);
+    const pequenos = await page.locator("a:not(.pular-conteudo):not([aria-hidden]), button, input").evaluateAll((els) => els
+      .map((e) => ({ nome: e.textContent || e.id, r: e.getBoundingClientRect() }))
+      .filter(({ r }) => r.width < 43.5 || r.height < 43.5)
+      .map(({ nome, r }) => `${nome}: ${Math.round(r.width)} x ${Math.round(r.height)}`));
+    expect(pequenos, `alvos pequenos em /${caminho}`).toEqual([]);
+  }
+});
+
+/* Os pratos chegam uma vez pela esteira; com movimento reduzido, nada se mexe. A entrada não pode criar rolagem lateral */
+test("a entrada dos pratos respeita prefers-reduced-motion e não estica a página", async ({ page }) => {
+  const animacoes = () => page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSAnimation).map((a) => a.effect!.getTiming().iterations));
+  await page.goto("");
+  expect(await page.locator(".prato > *").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
+  expect(await animacoes()).toEqual([]);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await page.locator(".prato > *").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("chegar");
+  expect((await animacoes()).every((vezes) => vezes === 1)).toBe(true);
+  await semCorteLateral(page);
+});
+
+/* O menu diz em que página a pessoa está, também para o leitor de tela */
+test("o menu marca a página atual", async ({ page }) => {
+  const atual = page.getByRole("navigation", { name: "Principal" }).locator("[aria-current=page]");
+  for (const [caminho, nome] of [["", "Início"], ["cardapio/", "Cardápio"], ["bebidas/", "Bebidas"], ["nossoespaco/", "Nosso espaço"]] as const) {
+    await page.goto(caminho);
+    await expect(atual).toHaveText([nome]);
+  }
+});
