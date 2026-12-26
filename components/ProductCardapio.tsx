@@ -4,11 +4,12 @@ import IconCardapio from "./Icons/IconCardapio";
 
 export default function ProductCardapio() {
   return (
-    <Link href="/cardapio" className="mx-1 my-3 py-4 px-5 bg-white border-2 border-gray-300 rounded-xl shadow-lg text-tahiti-100 block">
-      <span aria-hidden="true">
-        <IconCardapio />
+    <Link href="/cardapio" className="atalho">
+      <span aria-hidden="true" className="atalho-icone"><IconCardapio /></span>
+      <span>
+        <strong>Cardápio</strong>
+        <span className="atalho-texto">Entradas, sushis e temakis</span>
       </span>
-      <span className="mt-3 text-sm block">Cardápio</span>
     </Link>
   );
 }

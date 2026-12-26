@@ -7,7 +7,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   return (
     <>
       <Component {...pageProps} />
-      <footer className="bg-tahiti-100 text-white text-xs text-center py-3">
+      <footer className="rodape">
         © {new Date().getFullYear()} {site.name}.{site.isDemo ? " Site de demonstração: preços e itens ilustrativos." : ""}
       </footer>
     </>

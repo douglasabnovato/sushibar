@@ -5,18 +5,18 @@ Site de um restaurante japonês, feito primeiro para o celular: cardápio por ca
 **Veja no ar:** [douglasabnovato.github.io/sushibar](https://douglasabnovato.github.io/sushibar/)
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Página inicial a 1280 px: menu Início, Cardápio, Bebidas e Nosso espaço no topo e a foto de destaque de um niguiri de salmão preso entre hashis" src="./.github/tela-inicio-1280.jpg" width="480">
-  <img alt="Cardápio a 375 px com a busca: o campo Buscar no cardápio com salmão, a frase 4 itens encontrados e os cards do Niguiri de salmão, Uramaki Filadélfia e Temaki de salmão com preço" src="./.github/tela-cardapio-busca-375.jpg" width="200">
+  <img alt="Página inicial a 1280 px: menu Início, Cardápio, Bebidas e Nosso espaço no topo, o botão Ver cardápio e os 4 destaques em pratos numa esteira, com preço e faixa de preço" src="./.github/tela-inicio-1280.jpg" width="480">
+  <img alt="Cardápio a 375 px com a busca: o campo Buscar no cardápio com salmão, a frase 4 itens encontrados e os pratos do Niguiri de salmão e do Uramaki Filadélfia na esteira, com preço" src="./.github/tela-cardapio-busca-375.jpg" width="200">
   <img alt="Página 404 em português a 1280 px: menu no topo, título Página não encontrada, a frase do erro 404 e os links Ver o cardápio e Voltar ao início" src="./.github/tela-404-1280.jpg" width="480">
 </p>
 
-<p align="center"><em>Capturas do site publicado em 12/12/2026.</em></p>
+<p align="center"><em>Capturas do build local de 26/12/2026.</em></p>
 
 > **Site de demonstração.** O restaurante, os preços e as reservas são de exemplo. O botão do WhatsApp abre o seu aplicativo com a mensagem pronta, sem número: nenhuma reserva é feita.
 
 ## O que ele faz
 
-- Mostra o cardápio por categoria, com fotos e preços.
+- Mostra o cardápio por categoria, com um desenho de cada prato e o preço. A cor do prato mostra a faixa de preço, que também vem escrita.
 - Busca um prato pelo nome e diz quantos itens achou.
 - Funciona pelo teclado e com leitor de tela, com atalho para pular ao conteúdo.
 - Monta o cardápio na hora do build: do arquivo `data/menu.ts` ou, se configurado, do Supabase.

@@ -6,9 +6,9 @@ export default function Document() {
     <Html lang="pt-BR">
       <Head>
         <link rel="icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon-shushibar.ico`} />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#ffffff" />
       </Head>
-      <body className="bg-gray-200">
+      <body>
         <Main />
         <NextScript />
       </body>

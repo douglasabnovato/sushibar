@@ -3,6 +3,7 @@ import { useState, type KeyboardEvent } from "react";
 import type { Menu } from "../lib/menu";
 import { byCategory, searchItems, searchSummary } from "../lib/menu";
 import { nextTabIndex } from "../lib/tabs";
+import PriceLegend from "./PriceLegend";
 import ProductItem from "./ProductItem";
 import ProductOptionSelected from "./ProductOptionSelected";
 
@@ -27,20 +28,20 @@ export default function CategoryMenu({ menu, initialCategoryId }: { menu: Menu; 
 
   return (
     <>
-      <div className="mx-3 mb-3">
-        <label htmlFor="busca-cardapio" className="block text-sm font-semibold mb-1">Buscar no cardápio</label>
+      <div className="lim busca">
+        <label htmlFor="busca-cardapio">Buscar no cardápio</label>
         <input id="busca-cardapio" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Ex.: salmão"
-          autoComplete="off" className="w-full rounded-lg border-2 border-gray-400 bg-white placeholder:text-[#595959] px-3 py-2 text-base focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-[#9a3412]" />
+          autoComplete="off" />
         <p className="sr-only" aria-live="polite">{searching ? searchSummary(results.length, query) : ""}</p>
       </div>
       {searching ? (
         <section aria-label="Resultado da busca">
-          <h2 className="mx-3 text-lg font-semibold">{searchSummary(results.length, query)}</h2>
+          <h2 className="lim">{searchSummary(results.length, query)}</h2>
           {results.length > 0 && <ProductItem products={results} />}
         </section>
       ) : (
         <>
-          <div role="tablist" aria-label="Categorias" className="flex flex-wrap mx-3" onKeyDown={onTabKeyDown}>
+          <div role="tablist" aria-label="Categorias" className="lim abas" onKeyDown={onTabKeyDown}>
             {menu.categories.map((c) => (
               <ProductOptionSelected key={c.id} id={tabId(c.id)} contentValue={c.title} isSelected={current === c.id} controls="painel-categoria" onClick={() => setCurrent(c.id)} />
             ))}
@@ -51,6 +52,7 @@ export default function CategoryMenu({ menu, initialCategoryId }: { menu: Menu; 
           </div>
         </>
       )}
+      {(!searching || results.length > 0) && <PriceLegend />}
     </>
   );
 }
