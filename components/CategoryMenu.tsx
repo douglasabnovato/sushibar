@@ -34,25 +34,25 @@ export default function CategoryMenu({ menu, initialCategoryId }: { menu: Menu; 
           autoComplete="off" />
         <p className="sr-only" aria-live="polite">{searching ? searchSummary(results.length, query) : ""}</p>
       </div>
+      {!searching && (
+        <div role="tablist" aria-label="Categorias" className="lim abas" onKeyDown={onTabKeyDown}>
+          {menu.categories.map((c) => (
+            <ProductOptionSelected key={c.id} id={tabId(c.id)} contentValue={c.title} isSelected={current === c.id} controls="painel-categoria" onClick={() => setCurrent(c.id)} />
+          ))}
+        </div>
+      )}
+      {(!searching || results.length > 0) && <PriceLegend />}
       {searching ? (
         <section aria-label="Resultado da busca">
           <h2 className="lim">{searchSummary(results.length, query)}</h2>
           {results.length > 0 && <ProductItem products={results} />}
         </section>
       ) : (
-        <>
-          <div role="tablist" aria-label="Categorias" className="lim abas" onKeyDown={onTabKeyDown}>
-            {menu.categories.map((c) => (
-              <ProductOptionSelected key={c.id} id={tabId(c.id)} contentValue={c.title} isSelected={current === c.id} controls="painel-categoria" onClick={() => setCurrent(c.id)} />
-            ))}
-          </div>
-          <div id="painel-categoria" role="tabpanel" aria-labelledby={current !== undefined ? tabId(current) : undefined} tabIndex={0} aria-live="polite">
-            <h2 className="sr-only">Itens da categoria</h2>
-            <ProductItem products={current !== undefined ? byCategory(menu, current) : []} />
-          </div>
-        </>
+        <div id="painel-categoria" role="tabpanel" aria-labelledby={current !== undefined ? tabId(current) : undefined} tabIndex={0} aria-live="polite">
+          <h2 className="sr-only">Itens da categoria</h2>
+          <ProductItem products={current !== undefined ? byCategory(menu, current) : []} />
+        </div>
       )}
-      {(!searching || results.length > 0) && <PriceLegend />}
     </>
   );
 }

@@ -11,8 +11,8 @@ export default function Produtos({ menu }: InferGetStaticPropsType<typeof getSta
       <Header title="Produtos" />
       <main id="conteudo" tabIndex={-1}>
         <h1 className="lim titulo">Todos os produtos</h1>
-        <Product menu={menu} />
         <PriceLegend />
+        <Product menu={menu} />
       </main>
     </>
   );

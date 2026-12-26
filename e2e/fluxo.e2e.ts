@@ -333,3 +333,40 @@ test("o menu marca a página atual", async ({ page }) => {
     await expect(atual).toHaveText([nome]);
   }
 });
+
+/* A legenda explica o anel antes dos pratos: no fim da página, em Todos os produtos, ela ficava umas 3 telas abaixo do primeiro prato no celular */
+test("a legenda das faixas aparece na primeira tela, antes do primeiro prato", async ({ page }) => {
+  const altura = page.viewportSize()!.height;
+  const antesDosPratos = async (onde: string) => {
+    const legenda = (await page.locator(".legenda").boundingBox())!;
+    const prato = (await page.locator("main li.item").first().boundingBox())!;
+    expect(legenda.y + legenda.height, `legenda antes do prato em ${onde}`).toBeLessThanOrEqual(prato.y + 1);
+    expect(legenda.y + legenda.height, `legenda na primeira tela em ${onde}`).toBeLessThanOrEqual(altura);
+  };
+  for (const caminho of ["cardapio/", "bebidas/", "produtos/"]) {
+    await page.goto(caminho);
+    await antesDosPratos(caminho);
+  }
+  await page.goto("cardapio/");
+  await page.getByLabel("Buscar no cardápio").fill("salmão");
+  await antesDosPratos("busca");
+});
+
+/* Verde e laranja se confundem para parte das pessoas: o prato do meio tem anel duplo, no prato e na legenda */
+test("o anel da faixa do meio tem desenho próprio, não só outra cor", async ({ page }) => {
+  await page.goto("produtos/");
+  const estilos = await page.locator("main li.item").evaluateAll((els) => els.map((e) => [e.className.match(/faixa-\d/)![0], getComputedStyle(e.querySelector(".prato")!, "::before").borderTopStyle]));
+  for (const [faixa, estilo] of estilos) expect(estilo, faixa).toBe(faixa === "faixa-2" ? "double" : "solid");
+  expect(await page.locator(".legenda li span").evaluateAll((els) => els.map((e) => getComputedStyle(e).borderTopStyle))).toEqual(["solid", "double", "solid"]);
+});
+
+/* O item com desenho não leva a foto junto: nem baixada, nem nos dados da página */
+test("nenhuma foto do cardápio é baixada sem aparecer", async ({ page, request }) => {
+  const fotos: string[] = [];
+  page.on("request", (r) => { if (/(sunomono|sushibar)-img/.test(r.url())) fotos.push(r.url()); });
+  for (const caminho of ["", "cardapio/", "bebidas/", "produtos/"]) {
+    await page.goto(caminho, { waitUntil: "networkidle" });
+    expect(await (await request.get(caminho || "./")).text(), `dados de /${caminho}`).not.toMatch(/(sunomono|sushibar)-img/);
+  }
+  expect(fotos).toEqual([]);
+});
