@@ -165,6 +165,15 @@ test("rota que não existe mostra a página 404 em português, com o menu e o li
   await expect(page.getByRole("heading", { level: 1, name: "Cardápio" })).toBeVisible();
 });
 
+test("todas as páginas avisam que o site é demonstração, e o cartão do link tem imagem publicada", async ({ page, request }) => {
+  for (const [caminho] of PAGINAS) {
+    await page.goto(caminho);
+    await expect(page.getByText("Site de demonstração: o restaurante, os preços e as reservas são de exemplo.")).toBeVisible();
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://douglasabnovato.github.io/sushibar/cartao.jpg");
+  }
+  expect((await request.get("cartao.jpg")).status()).toBe(200);
+});
+
 /* Cor do contorno do foco: o azul #1d4ed8 do app, e não o contorno padrão do navegador */
 const corDoContorno = (page: Page) => page.locator(":focus").evaluate((el) => getComputedStyle(el).outlineColor);
 const AZUL_FOCO = "rgb(29, 78, 216)";
@@ -197,6 +206,9 @@ test("em Nosso espaço, o link de reserva recebe foco pelo Tab e abre o WhatsApp
   expect(await contorno(page)).toEqual({ estilo: "solid", largura: 3 });
   const href = new URL((await reservar.getAttribute("href")) ?? "");
   expect(href.hostname).toBe("wa.me");
+  /* Demonstração: sem número, a mensagem não chega a um desconhecido */
+  expect(href.pathname).toBe("/");
+  await expect(page.getByText("Nenhuma reserva é feita.")).toBeVisible();
   expect(href.searchParams.get("text")).toBe("Olá! Gostaria de fazer uma reserva no Sushibar.");
   await expect(reservar).toHaveAttribute("target", "_blank");
 });

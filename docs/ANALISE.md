@@ -1,5 +1,7 @@
 # Análise — Sushibar
 
+> **Registro histórico, de 28/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 ## 1. Especificação
 
 Site mobile-first de restaurante japonês: mostrar destaques e cardápio por categoria e levar a pessoa a reservar.

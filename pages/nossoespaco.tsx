@@ -4,7 +4,7 @@ import Header from "../layouts/Header";
 import Image1 from "./assets/image-nosso-espaco-1.png";
 import Image2 from "./assets/image-nosso-espaco-2.png";
 import Image3 from "./assets/image-nosso-espaco-3.png";
-import { whatsappLink } from "../lib/site";
+import { site, whatsappLink } from "../lib/site";
 
 export default function NossoEspaco() {
   return (
@@ -31,6 +31,7 @@ export default function NossoEspaco() {
             <h2 id="eventos" className="font-bold">Que tal comemorar seu aniversário ou realizar um evento em grande estilo?</h2>
             <p className="text-sm">O Sushibar é o local perfeito para reunir amigos e familiares em aniversários e formaturas.</p>
             <p className="font-bold">Deseja marcar uma reserva ou evento?</p>
+            {site.isDemo && <p className="text-sm">Nesta demonstração, o botão abre o seu WhatsApp com a mensagem pronta. Nenhuma reserva é feita.</p>}
             <a href={whatsappLink("Olá! Gostaria de fazer uma reserva no Sushibar.")} target="_blank" rel="noopener noreferrer"
               className="inline-block px-6 py-2 bg-[#9a3412] hover:bg-[#7c2d12] text-white rounded-md">
               Reservar pelo WhatsApp<span className="sr-only"> (abre em nova aba)</span>

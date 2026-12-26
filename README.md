@@ -1,16 +1,60 @@
-> **Projeto de estudo (N1).** Estado conferido em 18/11/2026: 10 de 10 critérios aplicáveis atendidos, com teste no navegador e axe no CI; MVP finalizado. Os alertas do Dependabot estão ligados, com 0 abertos em 18/11/2026. O site está no ar em https://douglasabnovato.github.io/sushibar/ (HTTP 200 em 18/11/2026). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
+# Sushibar
 
-<h4 align="center">
-	🍣 Sushibar 🚀
-</h4>
+Site de um restaurante japonês, feito primeiro para o celular: cardápio por categoria com busca, bebidas e a página "Nosso espaço".
+
+**Veja no ar:** [douglasabnovato.github.io/sushibar](https://douglasabnovato.github.io/sushibar/)
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#cardapio" src="./.github/tela-1.jpg" >
+  <img alt="Página inicial a 1280 px: menu Início, Cardápio, Bebidas e Nosso espaço no topo e a foto de destaque de um niguiri de salmão preso entre hashis" src="./.github/tela-inicio-1280.jpg" width="480">
+  <img alt="Cardápio a 375 px com a busca: o campo Buscar no cardápio com salmão, a frase 4 itens encontrados e os cards do Niguiri de salmão, Uramaki Filadélfia e Temaki de salmão com preço" src="./.github/tela-cardapio-busca-375.jpg" width="200">
+  <img alt="Página 404 em português a 1280 px: menu no topo, título Página não encontrada, a frase do erro 404 e os links Ver o cardápio e Voltar ao início" src="./.github/tela-404-1280.jpg" width="480">
 </p>
 
-Site mobile-first de um restaurante japonês: destaques, cardápio por categoria com busca, bebidas e a página "Nosso espaço" com reserva pelo WhatsApp. Layout no [Figma](https://www.figma.com/file/UiLvyL3UxGZt15t0IDcP80/Sushibar?node-id=0%3A1&t=zffdeG1GjpNHWrwe-0).
+<p align="center"><em>Capturas do site publicado em 12/12/2026.</em></p>
 
-## 🧠 O que aprendi
+> **Site de demonstração.** O restaurante, os preços e as reservas são de exemplo. O botão do WhatsApp abre o seu aplicativo com a mensagem pronta, sem número: nenhuma reserva é feita.
+
+## O que ele faz
+
+- Mostra o cardápio por categoria, com fotos e preços.
+- Busca um prato pelo nome e diz quantos itens achou.
+- Funciona pelo teclado e com leitor de tela, com atalho para pular ao conteúdo.
+- Monta o cardápio na hora do build: do arquivo `data/menu.ts` ou, se configurado, do Supabase.
+
+## Como rodar
+
+Você precisa do Git e do Node 22.10 ou mais novo, dentro do 22, que vem com o npm 10. Com outro npm, a instalação para com `EBADENGINE` ([#44](https://github.com/douglasabnovato/sushibar/issues/44) explica o motivo).
+
+```bash
+git clone https://github.com/douglasabnovato/sushibar.git
+cd sushibar
+npm ci
+npm run dev
+```
+
+Abra http://localhost:3000. Para parar, use Ctrl+C.
+
+## Como testar
+
+```bash
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
+
+O segundo comando baixa o navegador e só é preciso uma vez. O terceiro monta o site antes de testar. Os mesmos testes rodam no [CI](https://github.com/douglasabnovato/sushibar/actions/workflows/ci.yml).
+
+## De onde vem o cardápio
+
+- Sem configuração: `data/menu.ts` (itens e preços ilustrativos — edite com os reais).
+- Com Supabase: copie `.env.example` para `.env.local` e preencha `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Tabelas: `categories (id, title)` e `products (id, title, description, price, main_image, category_id, featured)`. O cardápio é lido no build: depois de alterar o Supabase, rode o workflow de novo (Actions → CI → Run workflow). Se o Supabase falhar no build, o site usa o cardápio local.
+- WhatsApp de reservas e aviso de demonstração: `lib/site.ts`.
+
+## Tecnologias
+
+Next.js 16 com exportação estática, React 19, Tailwind CSS 4 e Supabase opcional. Testes com Vitest, Playwright e axe. O site fica no GitHub Pages.
+
+## O que aprendi
 
 > Proposta de 01/11/2026, escrita a partir do código e das dependências. Ajuste com a sua experiência.
 
@@ -19,73 +63,22 @@ Site mobile-first de um restaurante japonês: destaques, cardápio por categoria
 - Tratar falha externa sem derrubar o build.
 - Testar a montagem do cardápio com Vitest.
 
-## Publicação
+## Próximos passos
 
-- No ar: https://douglasabnovato.github.io/sushibar/ responde 200 em 18/11/2026 (`curl -s -o /dev/null -w "%{http_code}"`). Publicado pelo job `deploy` do run [43928206341](https://github.com/douglasabnovato/sushibar/actions/runs/43928206341), na `main`, em 16/11/2026.
-- Hospedagem: GitHub Pages (gratuito), com a fonte "GitHub Actions" (`gh api repos/douglasabnovato/sushibar/pages` → `build_type: workflow`, 18/11/2026). Publica a cada push na `main`, com a variável `PAGES_VIA_ACTIONS=true`.
-- Passo a passo: [docs/DEPLOY.md](docs/DEPLOY.md)
+- [#15](https://github.com/douglasabnovato/sushibar/issues/15) Decidir se o cardápio e o WhatsApp continuam de exemplo.
+- [#24](https://github.com/douglasabnovato/sushibar/issues/24) Exigir também o teste no navegador antes de publicar.
+- [#46](https://github.com/douglasabnovato/sushibar/issues/46) Rever a trava do npm 10 antes de abril de 2027.
 
-## Estado e próximos passos (ciclo de 18/11/2026)
+## Documentação
 
-Site no ar: `douglasabnovato.github.io/sushibar/` responde 200 em 18/11/2026. A página 404 em português e os novos testes de teclado só chegam ao site depois do merge da sprint na `main`, que é do responsável.
-
-**O que foi feito**
-- Página 404 em português, com o menu e links para o cardápio e o início ([#26](https://github.com/douglasabnovato/sushibar/issues/26)); testes de teclado na página inicial, no Nosso espaço e no celular ([#28](https://github.com/douglasabnovato/sushibar/issues/28)). Na sprint, esperando a `main`.
-- Teste no navegador (Playwright) do fluxo principal, com axe nas 5 páginas e teste de teclado, no job `e2e` do CI; link "Pular para o conteúdo" e foco visível; testes de falha do Supabase; 12 arquivos sem uso removidos; dependências de produção em patch e minor; publicação travada por variável até o Pages ser ligado ([#23](https://github.com/douglasabnovato/sushibar/pull/23)).
-- `main` protegida pelo ruleset `principal-protegida` e workflow único com publicação no Pages só na `main` ([#20](https://github.com/douglasabnovato/sushibar/pull/20)).
-- Busca no cardápio, setas nas abas e contraste corrigido no modo escuro do sistema ([#16](https://github.com/douglasabnovato/sushibar/pull/16)).
-- Código antigo sem uso removido, incluindo `helpers/translator.ts` ([#7](https://github.com/douglasabnovato/sushibar/pull/7), [#16](https://github.com/douglasabnovato/sushibar/pull/16)).
-- MVP de estudo registrado ([#8](https://github.com/douglasabnovato/sushibar/pull/8)).
-
-**O que queremos fazer**
-- [#10](https://github.com/douglasabnovato/sushibar/issues/10) Pages: ligado e publicado em 16/11/2026; fechar a issue é do responsável.
-- [#24](https://github.com/douglasabnovato/sushibar/issues/24) Exigir o job `e2e` no ruleset da `main` (responsável).
-- [#25](https://github.com/douglasabnovato/sushibar/issues/25) Alertas do Dependabot: ligados em 16/11/2026, com 0 abertos; a evidência está na issue, e fechá-la é do responsável.
-- [#15](https://github.com/douglasabnovato/sushibar/issues/15) Decidir se cardápio e WhatsApp continuam ilustrativos (responsável).
-- [#26](https://github.com/douglasabnovato/sushibar/issues/26) Página 404 em português com o menu: feita, esperando a `main`.
-- [#28](https://github.com/douglasabnovato/sushibar/issues/28) Teclado na página inicial e no Nosso espaço: feito, esperando a `main`.
-- [#27](https://github.com/douglasabnovato/sushibar/issues/27) Tailwind e TypeScript na versão maior.
-
-**Onde está a documentação**
-- Estado e critérios: [docs/MVP.md](docs/MVP.md).
-- Plano do ciclo: [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md), seção "Ciclo de 16/11/2026".
-- Publicação: [docs/DEPLOY.md](docs/DEPLOY.md).
-- Arquitetura e decisões: [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
-
-## Stack
-
-Next.js 16 (Pages Router, exportação estática) · React 19 · Tailwind CSS 4 (tema em `styles/globals.css`) · Supabase (opcional)
-
-## Como executar
-
-Use o npm 10.9 ou mais novo dentro do 10, que vem com o Node 22.10 ou mais novo, como na CI. Um Node 22 mais antigo traz o npm 10.8, e o Node 24 traz o npm 11. Com outro npm, o `npm install` para com `EBADENGINE`: o `.npmrc` liga o `engine-strict`, para o lock ser sempre gerado pelo mesmo npm ([#44](https://github.com/douglasabnovato/sushibar/issues/44); prazo da trava na [#46](https://github.com/douglasabnovato/sushibar/issues/46)).
-
-```bash
-npm install
-npm run dev     # http://localhost:3000
-npm test        # 15 testes (Vitest)
-npm run build   # gera out/ (site estático publicado em /sushibar)
-npx playwright install chromium   # uma vez, antes do teste no navegador
-npm run test:e2e                  # 14 testes no navegador (Playwright + axe), na mesa e a 320 px, servindo out/ em http://localhost:4317/sushibar/
-```
-
-## De onde vem o cardápio
-
-- Sem configuração: `data/menu.ts` (itens e preços ilustrativos — edite com os reais).
-- Com Supabase: copie `.env.example` para `.env.local` e preencha `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Tabelas: `categories (id, title)` e `products (id, title, description, price, main_image, category_id, featured)`. O cardápio é lido no build: depois de alterar o Supabase, rode o workflow de novo (Actions → CI → Run workflow). Se o Supabase falhar no build, o site usa o cardápio local.
-- WhatsApp de reservas e aviso de demonstração: `lib/site.ts`.
-
-## Qualidade (18/11/2026)
-
-| Medida | Resultado |
+| Documento | O que tem |
 |---|---|
-| `npm test` | 15 de 15 testes passam |
-| `npm run test:e2e` | 12 de 12 passam: fluxo do cardápio, axe (WCAG A e AA) sem violações nas 5 páginas e na 404, teclado (cardápio, página inicial, Nosso espaço e celular de 375 px) e sistema em modo escuro (o app não tem tema escuro próprio: força o claro) |
-| `npm audit --omit=dev` | 0 vulnerabilidades |
-| Lighthouse | Não medido: em N1, o critério não se aplica |
+| [MVP.md](docs/MVP.md) | Os critérios do projeto, com a prova de cada um |
+| [ARQUITETURA.md](docs/ARQUITETURA.md) | Estrutura e decisões |
+| [DEPLOY.md](docs/DEPLOY.md) | Como o site é publicado |
+| [PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md) | O plano de cada ciclo |
+| [HISTORICO.md](docs/HISTORICO.md) | O que já foi feito |
 
-Detalhes em [docs/MVP.md](docs/MVP.md), [docs/ANALISE.md](docs/ANALISE.md) e [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+---
 
-## Publicação gratuita
-
-GitHub Pages: o site é exportado como HTML estático (`output: 'export'` em `next.config.js`) e publicado pelo workflow `.github/workflows/ci.yml` (job `deploy`, só na `main` e só com a variável `PAGES_VIA_ACTIONS=true`). O Pages está ligado desde 16/11/2026 (#10). Se usar Supabase, cadastre as duas variáveis em Settings → Secrets and variables → Actions → **Variables**. Se o nome do repositório mudar, ajuste `repoBasePath` em `next.config.js`. Passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md).
+Feito por [@douglasabnovato](https://github.com/douglasabnovato), a partir de um [layout no Figma](https://www.figma.com/file/UiLvyL3UxGZt15t0IDcP80/Sushibar?node-id=0%3A1&t=zffdeG1GjpNHWrwe-0).
