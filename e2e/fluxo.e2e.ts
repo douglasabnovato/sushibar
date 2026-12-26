@@ -370,3 +370,20 @@ test("nenhuma foto do cardápio é baixada sem aparecer", async ({ page, request
   }
   expect(fotos).toEqual([]);
 });
+
+/* Letra reserva larga (Verdana no Windows, DejaVu no Linux) e palavra comprida que volta na mensagem da busca: nada passa da borda */
+test("com letra larga, as páginas e a busca sem resultado não rolam para o lado", async ({ page }) => {
+  const larga = async (caminho: string) => {
+    await page.goto(caminho);
+    await page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans" !important; }' });
+  };
+  for (const [caminho] of PAGINAS) {
+    await larga(caminho);
+    await semCorteLateral(page);
+  }
+  await larga("cardapio/");
+  await page.getByLabel("Buscar no cardápio").fill("palavra".repeat(12));
+  await expect(page.getByRole("region", { name: "Resultado da busca" })).toContainText("Nenhum");
+  /* O campo rola por dentro, como todo campo de texto: aqui vale só a página */
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});

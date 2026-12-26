@@ -110,6 +110,8 @@
 /* Peças da tela. Ficam em components: ganham do base e perdem das utilidades */
 @layer components {
   .lim { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+  /* A palavra buscada volta na mensagem: se for comprida, quebra em vez de empurrar a página para o lado */
+  .lim { overflow-wrap: anywhere; }
   h1, h2, h3 { text-wrap: balance; }
   h2 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
 
