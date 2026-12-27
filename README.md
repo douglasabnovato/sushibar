@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Abra http://localhost:3000. Para parar, use Ctrl+C.
+Abra http://localhost:3000. O servidor só atende este computador; quem está na mesma rede não o vê. Para parar, use Ctrl+C.
 
 ## Como testar
 
