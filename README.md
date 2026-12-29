@@ -23,7 +23,7 @@ Site de um restaurante japonês, feito primeiro para o celular: cardápio por ca
 
 ## Como rodar
 
-Você precisa do Git e do Node 22.10 ou mais novo, dentro do 22, que vem com o npm 10. Com outro npm, a instalação para com `EBADENGINE` ([#44](https://github.com/douglasabnovato/sushibar/issues/44) explica o motivo).
+Você precisa do Git e do Node 22.12 ou mais novo, dentro do 22, que vem com o npm 10. Com outro npm, a instalação para com `EBADENGINE` ([#44](https://github.com/douglasabnovato/sushibar/issues/44) explica o motivo).
 
 ```bash
 git clone https://github.com/douglasabnovato/sushibar.git
