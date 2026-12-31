@@ -19,6 +19,19 @@ describe("busca no cardápio", () => {
     expect(new Set(found.map((i) => i.categoryId)).size).toBeGreaterThan(1);
   });
 
+  it("acha pelo nome da categoria, no plural e no singular (#59)", async () => {
+    const menu = await loadMenu({});
+    for (const [plural, singular] of [["bebidas", "bebida"], ["entradas", "Entrada"], ["Sushis", "sushi"], ["temakis", "temaki"]]) {
+      const category = menu.categories.find((c) => normalize(c.title) === normalize(plural));
+      const ids = menu.items.filter((i) => i.categoryId === category?.id).map((i) => i.id);
+      expect(ids.length).toBeGreaterThan(0);
+      expect(searchItems(menu, plural).map((i) => i.id)).toEqual(ids);
+      expect(searchItems(menu, singular).map((i) => i.id)).toEqual(ids);
+    }
+    expect(titles(menu, "bebidas gelado")).toEqual(["Chá verde gelado"]);
+    expect(searchItems(menu, "salmão")).toHaveLength(4);
+  });
+
   it("com várias palavras, exige todas", async () => {
     const menu = await loadMenu({});
     expect(titles(menu, "temaki crocante")).toEqual(["Temaki skin"]);
