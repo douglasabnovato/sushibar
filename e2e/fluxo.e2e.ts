@@ -108,6 +108,11 @@ test("acha o preço de um prato pelo menu, pela busca e pelas abas", async ({ pa
   await expect(resultado.getByRole("listitem").filter({ hasText: "Niguiri de salmão" })).toContainText("R$");
   await semViolacoes(page);
 
+  /* O nome da aba também serve de busca (#59) */
+  await busca.fill("bebidas");
+  await expect(resultado.getByRole("listitem")).toHaveCount(3);
+  await expect(resultado.getByRole("listitem").filter({ hasText: "Refrigerante lata" })).toContainText("R$");
+
   await busca.fill("pizza");
   await expect(resultado).toContainText("Nenhum");
   await expect(page.getByRole("tablist")).toHaveCount(0);
